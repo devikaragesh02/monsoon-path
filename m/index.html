@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MonsoonPath - Flood-Aware Route Assistant</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>MonsoonPath</h1>
+        <p>Flood-Aware Route Assistant</p>
+    </header>
+
+
+    <main>
+
+        <!-- LOCATION SEARCH SECTION -->
+        <section class="search-panel">
+
+            <h2>Plan Your Journey</h2>
+
+
+            <!-- STARTING LOCATION -->
+            <label for="source">Starting Location</label>
+
+            <div class="location-input">
+
+                <input
+                    type="text"
+                    id="source"
+                    placeholder="Enter or select starting location"
+                    autocomplete="off"
+                    aria-label="Starting location"
+                >
+
+                <button
+                    type="button"
+                    class="dropdown-btn"
+                    onclick="togglePlaces('source')"
+                    aria-label="Show starting location suggestions"
+                >
+                    ▼
+                </button>
+
+                <div
+                    id="source-list"
+                    class="suggestions"
+                ></div>
+
+            </div>
+
+
+            <!-- DESTINATION -->
+            <label for="destination">Destination</label>
+
+            <div class="location-input">
+
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="Enter or select destination"
+                    autocomplete="off"
+                    aria-label="Destination"
+                >
+
+                <button
+                    type="button"
+                    class="dropdown-btn"
+                    onclick="togglePlaces('destination')"
+                    aria-label="Show destination suggestions"
+                >
+                    ▼
+                </button>
+
+                <div
+                    id="destination-list"
+                    class="suggestions"
+                ></div>
+
+            </div>
+
+
+            <!-- TRAVEL MODE -->
+            <label for="travelMode">Travel Mode</label>
+
+            <select id="travelMode">
+
+                <option value="foot-walking">
+                    Walking
+                </option>
+
+                <option value="cycling-regular">
+                    Cycling
+                </option>
+
+                <option value="driving-car">
+                    Driving
+                </option>
+
+            </select>
+
+
+            <!-- BUTTONS -->
+            <div class="button-group">
+
+                <button
+                    id="findBtn"
+                    type="button"
+                    onclick="findRoutes()"
+                >
+                    Find Routes
+                </button>
+
+
+                <button
+                    id="locationBtn"
+                    type="button"
+                    onclick="useMyLocation()"
+                >
+                    Use My Location
+                </button>
+
+
+                <button
+                    id="floodBtn"
+                    type="button"
+                    onclick="toggleFlood()"
+                >
+                    Simulate Flood: OFF
+                </button>
+
+
+                <button
+                    class="reset-btn"
+                    type="button"
+                    onclick="resetMap()"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+
+            <!-- STATUS -->
+            <p id="status">
+                Enter your starting location and destination.
+            </p>
+
+        </section>
+
+
+
+        <!-- MAP SECTION -->
+        <section class="map-section">
+
+            <h2>Interactive Map</h2>
+
+            <div id="map"></div>
+
+
+            <!-- MAP LEGEND -->
+            <div class="legend">
+
+                <span>
+                    <i class="blue"></i>
+                    Normal Route
+                </span>
+
+                <span>
+                    <i class="green"></i>
+                    Safest Route
+                </span>
+
+                <span>
+                    <i class="red"></i>
+                    Flood-Prone Area
+                </span>
+
+                <span>
+                    <i class="orange"></i>
+                    Route With Flood Risk
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ROUTE RECOMMENDATIONS -->
+        <section class="route-section">
+
+            <h2>Route Recommendations</h2>
+
+            <div id="recommendation">
+                Select locations to view route recommendations.
+            </div>
+
+            <div id="route-results"></div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            MonsoonPath | Flood-Aware Walking Route Assistant
+        </p>
+
+        <p>
+            College Project Prototype
+        </p>
+
+    </footer>
+
+
+
+    <!-- LEAFLET JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+    <!-- TURF.JS FOR FLOOD DETECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
